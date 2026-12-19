@@ -1,0 +1,98 @@
+[
+  {
+    "customer_id": "C01",
+    "home_country": "GB",
+    "tenure_years": 8,
+    "typical_amount": 40,
+    "disputes_12m": 0,
+    "address_changed_days_ago": null
+  },
+  {
+    "customer_id": "C02",
+    "home_country": "GB",
+    "tenure_years": 5,
+    "typical_amount": 120,
+    "disputes_12m": 0,
+    "address_changed_days_ago": null
+  },
+  {
+    "customer_id": "C03",
+    "home_country": "GB",
+    "tenure_years": 3,
+    "typical_amount": 60,
+    "disputes_12m": 0,
+    "address_changed_days_ago": null
+  },
+  {
+    "customer_id": "C04",
+    "home_country": "GB",
+    "tenure_years": 2,
+    "typical_amount": 30,
+    "disputes_12m": 0,
+    "address_changed_days_ago": null
+  },
+  {
+    "customer_id": "C05",
+    "home_country": "GB",
+    "tenure_years": 6,
+    "typical_amount": 200,
+    "disputes_12m": 0,
+    "address_changed_days_ago": 3
+  },
+  {
+    "customer_id": "C06",
+    "home_country": "GB",
+    "tenure_years": 9,
+    "typical_amount": 150,
+    "disputes_12m": 2,
+    "address_changed_days_ago": null
+  },
+  {
+    "customer_id": "C07",
+    "home_country": "GB",
+    "tenure_years": 10,
+    "typical_amount": 200,
+    "disputes_12m": 0,
+    "address_changed_days_ago": null
+  },
+  {
+    "customer_id": "C08",
+    "home_country": "GB",
+    "tenure_years": 1,
+    "typical_amount": 80,
+    "disputes_12m": 0,
+    "address_changed_days_ago": null
+  },
+  {
+    "customer_id": "C09",
+    "home_country": "GB",
+    "tenure_years": 4,
+    "typical_amount": 70,
+    "disputes_12m": 0,
+    "address_changed_days_ago": null
+  },
+  {
+    "customer_id": "C10",
+    "home_country": "GB",
+    "tenure_years": 7,
+    "typical_amount": 300,
+    "disputes_12m": 0,
+    "address_changed_days_ago": null
+  },
+  {
+    "customer_id": "C11",
+    "home_country": "GB",
+    "tenure_years": 5,
+    "typical_amount": 90,
+    "disputes_12m": 0,
+    "address_changed_days_ago": null
+  },
+  {
+    "customer_id": "C12",
+    "home_country": "GB",
+    "tenure_years": 12,
+    "typical_amount": 25,
+    "disputes_12m": 0,
+    "address_changed_days_ago": null
+  }
+]

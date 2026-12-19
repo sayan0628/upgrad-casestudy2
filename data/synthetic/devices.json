@@ -1,0 +1,74 @@
+[
+  {
+    "device_id": "D01",
+    "first_seen_days_ago": 400,
+    "linked_accounts": 1,
+    "emulator": false
+  },
+  {
+    "device_id": "D02",
+    "first_seen_days_ago": 250,
+    "linked_accounts": 1,
+    "emulator": false
+  },
+  {
+    "device_id": "D03",
+    "first_seen_days_ago": 1,
+    "linked_accounts": 4,
+    "emulator": false
+  },
+  {
+    "device_id": "D04",
+    "first_seen_days_ago": 0,
+    "linked_accounts": 2,
+    "emulator": true
+  },
+  {
+    "device_id": "D05",
+    "first_seen_days_ago": 2,
+    "linked_accounts": 6,
+    "emulator": false
+  },
+  {
+    "device_id": "D06",
+    "first_seen_days_ago": 300,
+    "linked_accounts": 1,
+    "emulator": false
+  },
+  {
+    "device_id": "D07",
+    "first_seen_days_ago": 180,
+    "linked_accounts": 1,
+    "emulator": false
+  },
+  {
+    "device_id": "D08",
+    "first_seen_days_ago": 2,
+    "linked_accounts": 3,
+    "emulator": false
+  },
+  {
+    "device_id": "D09",
+    "first_seen_days_ago": 3,
+    "linked_accounts": 2,
+    "emulator": false
+  },
+  {
+    "device_id": "D10",
+    "first_seen_days_ago": 500,
+    "linked_accounts": 1,
+    "emulator": false
+  },
+  {
+    "device_id": "D11",
+    "first_seen_days_ago": 200,
+    "linked_accounts": 1,
+    "emulator": false
+  },
+  {
+    "device_id": "D12",
+    "first_seen_days_ago": 600,
+    "linked_accounts": 1,
+    "emulator": false
+  }
+]

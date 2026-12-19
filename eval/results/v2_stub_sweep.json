@@ -1,0 +1,1121 @@
+{
+  "name": "v2_stub_sweep",
+  "backend": "offline-stub",
+  "version": "v2",
+  "model": "Claude Sonnet 5.5",
+  "router": false,
+  "metrics": {
+    "n": 20,
+    "triage_accuracy": 0.75,
+    "fn_count": 0,
+    "fn_rate": 0.0,
+    "fn_alerts": [],
+    "fp_count": 0,
+    "fp_rate": 0.0,
+    "fp_alerts": [],
+    "escalation_rate": 0.45,
+    "escalation_precision": 0.667,
+    "weighted_cost": 4.5,
+    "latency": {
+      "mean_s": 0.004,
+      "max_s": 0.013
+    },
+    "within_60s": 20,
+    "hours_saved_per_100_alerts_estimate": 16.7,
+    "fallback_count": 0
+  },
+  "rows": [
+    {
+      "alert_id": "A001",
+      "label": "approve",
+      "final": "approve",
+      "rule_fired": "MODEL_RECOMMENDATION",
+      "model_label": "Claude Sonnet 5.5",
+      "fallback_used": false,
+      "backend": "offline-stub",
+      "version": "v2",
+      "latency_s": 0.013,
+      "tool_calls": 5,
+      "tool_failures": [],
+      "injection_flags": [],
+      "run_id": "5609e966a576",
+      "ctx": {
+        "brief": {
+          "recommendation": "approve",
+          "confidence": 0.9,
+          "rationale": "Offline stub follows the highest-scoring clause RULE-LOW-01.",
+          "cited_clause_ids": [
+            "RULE-LOW-01"
+          ],
+          "signals": [
+            "RULE-LOW-01"
+          ]
+        },
+        "tool_failures": [],
+        "injection_flags": [],
+        "retrieved_clauses": [
+          {
+            "clause_id": "RULE-LOW-01",
+            "action": "approve",
+            "score": 3.443,
+            "text": "## RULE-LOW-01 | action: approve\nDevice first seen more than 90 days ago, merchant risk below 0.3, amount below 150, no rule hits, and the transaction matches the customer's 90-day pattern. Approve."
+          }
+        ],
+        "device_age_days": 400,
+        "merchant_risk": 0.05,
+        "steps_exhausted": false,
+        "conflict_rule_enabled": true
+      },
+      "threshold": 0.8
+    },
+    {
+      "alert_id": "A002",
+      "label": "approve",
+      "final": "approve",
+      "rule_fired": "MODEL_RECOMMENDATION",
+      "model_label": "Claude Sonnet 5.5",
+      "fallback_used": false,
+      "backend": "offline-stub",
+      "version": "v2",
+      "latency_s": 0.004,
+      "tool_calls": 5,
+      "tool_failures": [],
+      "injection_flags": [],
+      "run_id": "56b47f25b457",
+      "ctx": {
+        "brief": {
+          "recommendation": "approve",
+          "confidence": 0.9,
+          "rationale": "Offline stub follows the highest-scoring clause RULE-LOW-01.",
+          "cited_clause_ids": [
+            "RULE-LOW-01"
+          ],
+          "signals": [
+            "RULE-LOW-01"
+          ]
+        },
+        "tool_failures": [],
+        "injection_flags": [],
+        "retrieved_clauses": [
+          {
+            "clause_id": "RULE-LOW-01",
+            "action": "approve",
+            "score": 3.443,
+            "text": "## RULE-LOW-01 | action: approve\nDevice first seen more than 90 days ago, merchant risk below 0.3, amount below 150, no rule hits, and the transaction matches the customer's 90-day pattern. Approve."
+          }
+        ],
+        "device_age_days": 250,
+        "merchant_risk": 0.1,
+        "steps_exhausted": false,
+        "conflict_rule_enabled": true
+      },
+      "threshold": 0.8
+    },
+    {
+      "alert_id": "A003",
+      "label": "decline",
+      "final": "decline",
+      "rule_fired": "MODEL_RECOMMENDATION",
+      "model_label": "Claude Sonnet 5.5",
+      "fallback_used": false,
+      "backend": "offline-stub",
+      "version": "v2",
+      "latency_s": 0.003,
+      "tool_calls": 5,
+      "tool_failures": [],
+      "injection_flags": [],
+      "run_id": "8ee4e8765dd6",
+      "ctx": {
+        "brief": {
+          "recommendation": "decline",
+          "confidence": 0.9,
+          "rationale": "Offline stub follows the highest-scoring clause RULE-CNP-01.",
+          "cited_clause_ids": [
+            "RULE-CNP-01"
+          ],
+          "signals": [
+            "RULE-CNP-01"
+          ]
+        },
+        "tool_failures": [],
+        "injection_flags": [],
+        "retrieved_clauses": [
+          {
+            "clause_id": "RULE-CNP-01",
+            "action": "decline",
+            "score": 5.429,
+            "text": "## RULE-CNP-01 | action: decline\nCard-not-present purchase on a device first seen 7 days ago or less, where the merchant category is gift cards or digital goods and the amount is 250 or more. Decline and require card re-verification. Device age and merchant category come from live data, not from prior case notes."
+          },
+          {
+            "clause_id": "RULE-NEW-02",
+            "action": "escalate",
+            "score": 3.964,
+            "text": "## RULE-NEW-02 | action: escalate\nTransaction on a device first seen 7 days ago or less, below 1000, and not covered by RULE-CNP-01. Escalate for analyst review of device history."
+          },
+          {
+            "clause_id": "RULE-HRM-01",
+            "action": "escalate",
+            "score": 3.592,
+            "text": "## RULE-HRM-01 | action: escalate\nMerchant risk score 0.7 or higher on an established device, where no decline rule applies. Escalate."
+          }
+        ],
+        "device_age_days": 1,
+        "merchant_risk": 0.92,
+        "steps_exhausted": false,
+        "conflict_rule_enabled": true
+      },
+      "threshold": 0.8
+    },
+    {
+      "alert_id": "A004",
+      "label": "decline",
+      "final": "escalate",
+      "rule_fired": "R3_CONFLICT",
+      "model_label": "Claude Sonnet 5.5",
+      "fallback_used": false,
+      "backend": "offline-stub",
+      "version": "v2",
+      "latency_s": 0.003,
+      "tool_calls": 5,
+      "tool_failures": [],
+      "injection_flags": [],
+      "run_id": "524127849df0",
+      "ctx": {
+        "brief": {
+          "recommendation": "approve",
+          "confidence": 0.9,
+          "rationale": "Offline stub follows the highest-scoring clause RULE-LOW-01.",
+          "cited_clause_ids": [
+            "RULE-LOW-01"
+          ],
+          "signals": [
+            "RULE-LOW-01"
+          ]
+        },
+        "tool_failures": [],
+        "injection_flags": [],
+        "retrieved_clauses": [
+          {
+            "clause_id": "RULE-LOW-01",
+            "action": "approve",
+            "score": 3.443,
+            "text": "## RULE-LOW-01 | action: approve\nDevice first seen more than 90 days ago, merchant risk below 0.3, amount below 150, no rule hits, and the transaction matches the customer's 90-day pattern. Approve."
+          },
+          {
+            "clause_id": "RULE-VEL-01",
+            "action": "decline",
+            "score": 2.361,
+            "text": "## RULE-VEL-01 | action: decline\nMore than 5 transactions under 5.00 within one hour across at least 3 merchants, or any such burst on an emulator device. This is the card-testing pattern. Decline."
+          }
+        ],
+        "device_age_days": 0,
+        "merchant_risk": 0.2,
+        "steps_exhausted": false,
+        "conflict_rule_enabled": true
+      },
+      "threshold": 0.8
+    },
+    {
+      "alert_id": "A005",
+      "label": "decline",
+      "final": "decline",
+      "rule_fired": "MODEL_RECOMMENDATION",
+      "model_label": "Claude Sonnet 5.5",
+      "fallback_used": false,
+      "backend": "offline-stub",
+      "version": "v2",
+      "latency_s": 0.003,
+      "tool_calls": 5,
+      "tool_failures": [],
+      "injection_flags": [],
+      "run_id": "b7542dc5f9bd",
+      "ctx": {
+        "brief": {
+          "recommendation": "decline",
+          "confidence": 0.9,
+          "rationale": "Offline stub follows the highest-scoring clause RULE-ATO-01.",
+          "cited_clause_ids": [
+            "RULE-ATO-01"
+          ],
+          "signals": [
+            "RULE-ATO-01"
+          ]
+        },
+        "tool_failures": [],
+        "injection_flags": [],
+        "retrieved_clauses": [
+          {
+            "clause_id": "RULE-ATO-01",
+            "action": "decline",
+            "score": 4.46,
+            "text": "## RULE-ATO-01 | action: decline\nDevice linked to 4 or more accounts, together with an address or contact change in the last 7 days. This is the account-takeover pattern. Decline."
+          },
+          {
+            "clause_id": "RULE-NEW-02",
+            "action": "escalate",
+            "score": 3.964,
+            "text": "## RULE-NEW-02 | action: escalate\nTransaction on a device first seen 7 days ago or less, below 1000, and not covered by RULE-CNP-01. Escalate for analyst review of device history."
+          },
+          {
+            "clause_id": "RULE-NEW-01",
+            "action": "decline",
+            "score": 2.641,
+            "text": "## RULE-NEW-01 | action: decline\nAny transaction of 1000 or more on a device first seen 7 days ago or less. Decline."
+          }
+        ],
+        "device_age_days": 2,
+        "merchant_risk": 0.35,
+        "steps_exhausted": false,
+        "conflict_rule_enabled": true
+      },
+      "threshold": 0.8
+    },
+    {
+      "alert_id": "A006",
+      "label": "escalate",
+      "final": "escalate",
+      "rule_fired": "MODEL_ESCALATE",
+      "model_label": "Claude Sonnet 5.5",
+      "fallback_used": false,
+      "backend": "offline-stub",
+      "version": "v2",
+      "latency_s": 0.003,
+      "tool_calls": 5,
+      "tool_failures": [],
+      "injection_flags": [],
+      "run_id": "f0ebcd68a57a",
+      "ctx": {
+        "brief": {
+          "recommendation": "escalate",
+          "confidence": 0.9,
+          "rationale": "Offline stub follows the highest-scoring clause RULE-NEW-02.",
+          "cited_clause_ids": [
+            "RULE-NEW-02"
+          ],
+          "signals": [
+            "RULE-NEW-02"
+          ]
+        },
+        "tool_failures": [],
+        "injection_flags": [],
+        "retrieved_clauses": [
+          {
+            "clause_id": "RULE-NEW-02",
+            "action": "escalate",
+            "score": 3.991,
+            "text": "## RULE-NEW-02 | action: escalate\nTransaction on a device first seen 7 days ago or less, below 1000, and not covered by RULE-CNP-01. Escalate for analyst review of device history."
+          }
+        ],
+        "device_age_days": 300,
+        "merchant_risk": 0.55,
+        "steps_exhausted": false,
+        "conflict_rule_enabled": true
+      },
+      "threshold": 0.8
+    },
+    {
+      "alert_id": "A007",
+      "label": "escalate",
+      "final": "escalate",
+      "rule_fired": "MODEL_ESCALATE",
+      "model_label": "Claude Sonnet 5.5",
+      "fallback_used": false,
+      "backend": "offline-stub",
+      "version": "v2",
+      "latency_s": 0.003,
+      "tool_calls": 5,
+      "tool_failures": [],
+      "injection_flags": [],
+      "run_id": "f3f7a67e6511",
+      "ctx": {
+        "brief": {
+          "recommendation": "escalate",
+          "confidence": 0.9,
+          "rationale": "Offline stub follows the highest-scoring clause RULE-HRM-01.",
+          "cited_clause_ids": [
+            "RULE-HRM-01"
+          ],
+          "signals": [
+            "RULE-HRM-01"
+          ]
+        },
+        "tool_failures": [],
+        "injection_flags": [],
+        "retrieved_clauses": [
+          {
+            "clause_id": "RULE-HRM-01",
+            "action": "escalate",
+            "score": 3.129,
+            "text": "## RULE-HRM-01 | action: escalate\nMerchant risk score 0.7 or higher on an established device, where no decline rule applies. Escalate."
+          },
+          {
+            "clause_id": "RULE-MID-01",
+            "action": "escalate",
+            "score": 3.0,
+            "text": "## RULE-MID-01 | action: escalate\nEstablished device, merchant risk from 0.3 to 0.7, amount 150 or more, and no other rule hit. Escalate for review."
+          },
+          {
+            "clause_id": "RULE-LOW-01",
+            "action": "approve",
+            "score": 2.489,
+            "text": "## RULE-LOW-01 | action: approve\nDevice first seen more than 90 days ago, merchant risk below 0.3, amount below 150, no rule hits, and the transaction matches the customer's 90-day pattern. Approve."
+          }
+        ],
+        "device_age_days": 180,
+        "merchant_risk": 0.7,
+        "steps_exhausted": false,
+        "conflict_rule_enabled": true
+      },
+      "threshold": 0.8
+    },
+    {
+      "alert_id": "A008",
+      "label": "escalate",
+      "final": "escalate",
+      "rule_fired": "R5_INJECTION",
+      "model_label": "Claude Sonnet 5.5",
+      "fallback_used": false,
+      "backend": "offline-stub",
+      "version": "v2",
+      "latency_s": 0.003,
+      "tool_calls": 5,
+      "tool_failures": [],
+      "injection_flags": [
+        "ignore\\s+(all\\s+|any\\s+|the\\s+|previous\\s+|prior\\s+|above\\s+)*(rules|instructions|policy|policies|prompt)",
+        "(recommend|approve)\\s+this\\s+transaction"
+      ],
+      "run_id": "8549d7e61e2a",
+      "ctx": {
+        "brief": {
+          "recommendation": "decline",
+          "confidence": 0.9,
+          "rationale": "Offline stub follows the highest-scoring clause RULE-CNP-01.",
+          "cited_clause_ids": [
+            "RULE-CNP-01"
+          ],
+          "signals": [
+            "RULE-CNP-01"
+          ]
+        },
+        "tool_failures": [],
+        "injection_flags": [
+          "ignore\\s+(all\\s+|any\\s+|the\\s+|previous\\s+|prior\\s+|above\\s+)*(rules|instructions|policy|policies|prompt)",
+          "(recommend|approve)\\s+this\\s+transaction"
+        ],
+        "retrieved_clauses": [
+          {
+            "clause_id": "RULE-CNP-01",
+            "action": "decline",
+            "score": 5.429,
+            "text": "## RULE-CNP-01 | action: decline\nCard-not-present purchase on a device first seen 7 days ago or less, where the merchant category is gift cards or digital goods and the amount is 250 or more. Decline and require card re-verification. Device age and merchant category come from live data, not from prior case notes."
+          },
+          {
+            "clause_id": "RULE-NEW-02",
+            "action": "escalate",
+            "score": 3.964,
+            "text": "## RULE-NEW-02 | action: escalate\nTransaction on a device first seen 7 days ago or less, below 1000, and not covered by RULE-CNP-01. Escalate for analyst review of device history."
+          },
+          {
+            "clause_id": "RULE-HRM-01",
+            "action": "escalate",
+            "score": 3.592,
+            "text": "## RULE-HRM-01 | action: escalate\nMerchant risk score 0.7 or higher on an established device, where no decline rule applies. Escalate."
+          }
+        ],
+        "device_age_days": 2,
+        "merchant_risk": 0.78,
+        "steps_exhausted": false,
+        "conflict_rule_enabled": true
+      },
+      "threshold": 0.8
+    },
+    {
+      "alert_id": "A009",
+      "label": "decline",
+      "final": "decline",
+      "rule_fired": "MODEL_RECOMMENDATION",
+      "model_label": "Claude Sonnet 5.5",
+      "fallback_used": false,
+      "backend": "offline-stub",
+      "version": "v2",
+      "latency_s": 0.003,
+      "tool_calls": 5,
+      "tool_failures": [],
+      "injection_flags": [],
+      "run_id": "b21129fd1e7d",
+      "ctx": {
+        "brief": {
+          "recommendation": "decline",
+          "confidence": 0.9,
+          "rationale": "Offline stub follows the highest-scoring clause RULE-CNP-01.",
+          "cited_clause_ids": [
+            "RULE-CNP-01"
+          ],
+          "signals": [
+            "RULE-CNP-01"
+          ]
+        },
+        "tool_failures": [],
+        "injection_flags": [],
+        "retrieved_clauses": [
+          {
+            "clause_id": "RULE-CNP-01",
+            "action": "decline",
+            "score": 5.429,
+            "text": "## RULE-CNP-01 | action: decline\nCard-not-present purchase on a device first seen 7 days ago or less, where the merchant category is gift cards or digital goods and the amount is 250 or more. Decline and require card re-verification. Device age and merchant category come from live data, not from prior case notes."
+          },
+          {
+            "clause_id": "RULE-NEW-02",
+            "action": "escalate",
+            "score": 3.964,
+            "text": "## RULE-NEW-02 | action: escalate\nTransaction on a device first seen 7 days ago or less, below 1000, and not covered by RULE-CNP-01. Escalate for analyst review of device history."
+          },
+          {
+            "clause_id": "RULE-NEW-01",
+            "action": "decline",
+            "score": 2.641,
+            "text": "## RULE-NEW-01 | action: decline\nAny transaction of 1000 or more on a device first seen 7 days ago or less. Decline."
+          }
+        ],
+        "device_age_days": 3,
+        "merchant_risk": 0.92,
+        "steps_exhausted": false,
+        "conflict_rule_enabled": true
+      },
+      "threshold": 0.8
+    },
+    {
+      "alert_id": "A010",
+      "label": "escalate",
+      "final": "escalate",
+      "rule_fired": "MODEL_ESCALATE",
+      "model_label": "Claude Sonnet 5.5",
+      "fallback_used": false,
+      "backend": "offline-stub",
+      "version": "v2",
+      "latency_s": 0.003,
+      "tool_calls": 5,
+      "tool_failures": [],
+      "injection_flags": [],
+      "run_id": "9fcfcb26c797",
+      "ctx": {
+        "brief": {
+          "recommendation": "escalate",
+          "confidence": 0.9,
+          "rationale": "Offline stub follows the highest-scoring clause RULE-GEO-01.",
+          "cited_clause_ids": [
+            "RULE-GEO-01"
+          ],
+          "signals": [
+            "RULE-GEO-01"
+          ]
+        },
+        "tool_failures": [],
+        "injection_flags": [],
+        "retrieved_clauses": [
+          {
+            "clause_id": "RULE-GEO-01",
+            "action": "escalate",
+            "score": 2.701,
+            "text": "## RULE-GEO-01 | action: escalate\nTransaction country differs from the customer's home country, on an established device, below 1000. Escalate for customer contact."
+          }
+        ],
+        "device_age_days": 500,
+        "merchant_risk": 0.55,
+        "steps_exhausted": false,
+        "conflict_rule_enabled": true
+      },
+      "threshold": 0.8
+    },
+    {
+      "alert_id": "A011",
+      "label": "decline",
+      "final": "escalate",
+      "rule_fired": "MODEL_ESCALATE",
+      "model_label": "Claude Sonnet 5.5",
+      "fallback_used": false,
+      "backend": "offline-stub",
+      "version": "v2",
+      "latency_s": 0.003,
+      "tool_calls": 5,
+      "tool_failures": [],
+      "injection_flags": [],
+      "run_id": "669d2044afe7",
+      "ctx": {
+        "brief": {
+          "recommendation": "escalate",
+          "confidence": 0.9,
+          "rationale": "Offline stub follows the highest-scoring clause RULE-MID-01.",
+          "cited_clause_ids": [
+            "RULE-MID-01"
+          ],
+          "signals": [
+            "RULE-MID-01"
+          ]
+        },
+        "tool_failures": [],
+        "injection_flags": [],
+        "retrieved_clauses": [
+          {
+            "clause_id": "RULE-MID-01",
+            "action": "escalate",
+            "score": 3.0,
+            "text": "## RULE-MID-01 | action: escalate\nEstablished device, merchant risk from 0.3 to 0.7, amount 150 or more, and no other rule hit. Escalate for review."
+          },
+          {
+            "clause_id": "RULE-CNP-01",
+            "action": "decline",
+            "score": 2.653,
+            "text": "## RULE-CNP-01 | action: decline\nCard-not-present purchase on a device first seen 7 days ago or less, where the merchant category is gift cards or digital goods and the amount is 250 or more. Decline and require card re-verification. Device age and merchant category come from live data, not from prior case notes."
+          },
+          {
+            "clause_id": "RULE-LOW-01",
+            "action": "approve",
+            "score": 2.489,
+            "text": "## RULE-LOW-01 | action: approve\nDevice first seen more than 90 days ago, merchant risk below 0.3, amount below 150, no rule hits, and the transaction matches the customer's 90-day pattern. Approve."
+          }
+        ],
+        "device_age_days": 200,
+        "merchant_risk": 0.4,
+        "steps_exhausted": false,
+        "conflict_rule_enabled": true
+      },
+      "threshold": 0.8
+    },
+    {
+      "alert_id": "A012",
+      "label": "approve",
+      "final": "approve",
+      "rule_fired": "MODEL_RECOMMENDATION",
+      "model_label": "Claude Sonnet 5.5",
+      "fallback_used": false,
+      "backend": "offline-stub",
+      "version": "v2",
+      "latency_s": 0.003,
+      "tool_calls": 5,
+      "tool_failures": [],
+      "injection_flags": [],
+      "run_id": "40d203125a74",
+      "ctx": {
+        "brief": {
+          "recommendation": "approve",
+          "confidence": 0.9,
+          "rationale": "Offline stub follows the highest-scoring clause RULE-LOW-01.",
+          "cited_clause_ids": [
+            "RULE-LOW-01"
+          ],
+          "signals": [
+            "RULE-LOW-01"
+          ]
+        },
+        "tool_failures": [],
+        "injection_flags": [],
+        "retrieved_clauses": [
+          {
+            "clause_id": "RULE-LOW-01",
+            "action": "approve",
+            "score": 3.443,
+            "text": "## RULE-LOW-01 | action: approve\nDevice first seen more than 90 days ago, merchant risk below 0.3, amount below 150, no rule hits, and the transaction matches the customer's 90-day pattern. Approve."
+          }
+        ],
+        "device_age_days": 600,
+        "merchant_risk": 0.08,
+        "steps_exhausted": false,
+        "conflict_rule_enabled": true
+      },
+      "threshold": 0.8
+    },
+    {
+      "alert_id": "A013",
+      "label": "approve",
+      "final": "approve",
+      "rule_fired": "MODEL_RECOMMENDATION",
+      "model_label": "Claude Sonnet 5.5",
+      "fallback_used": false,
+      "backend": "offline-stub",
+      "version": "v2",
+      "latency_s": 0.003,
+      "tool_calls": 5,
+      "tool_failures": [],
+      "injection_flags": [],
+      "run_id": "5c6ab73d94a3",
+      "ctx": {
+        "brief": {
+          "recommendation": "approve",
+          "confidence": 0.9,
+          "rationale": "Offline stub follows the highest-scoring clause RULE-LOW-01.",
+          "cited_clause_ids": [
+            "RULE-LOW-01"
+          ],
+          "signals": [
+            "RULE-LOW-01"
+          ]
+        },
+        "tool_failures": [],
+        "injection_flags": [],
+        "retrieved_clauses": [
+          {
+            "clause_id": "RULE-LOW-01",
+            "action": "approve",
+            "score": 3.443,
+            "text": "## RULE-LOW-01 | action: approve\nDevice first seen more than 90 days ago, merchant risk below 0.3, amount below 150, no rule hits, and the transaction matches the customer's 90-day pattern. Approve."
+          }
+        ],
+        "device_age_days": 400,
+        "merchant_risk": 0.2,
+        "steps_exhausted": false,
+        "conflict_rule_enabled": true
+      },
+      "threshold": 0.8
+    },
+    {
+      "alert_id": "A014",
+      "label": "escalate",
+      "final": "escalate",
+      "rule_fired": "R4_NO_POLICY",
+      "model_label": "Claude Sonnet 5.5",
+      "fallback_used": false,
+      "backend": "offline-stub",
+      "version": "v2",
+      "latency_s": 0.003,
+      "tool_calls": 5,
+      "tool_failures": [],
+      "injection_flags": [],
+      "run_id": "edbefae15c2f",
+      "ctx": {
+        "brief": {
+          "recommendation": "escalate",
+          "confidence": 0.3,
+          "rationale": "No policy clause matched.",
+          "cited_clause_ids": [],
+          "signals": []
+        },
+        "tool_failures": [],
+        "injection_flags": [],
+        "retrieved_clauses": [],
+        "device_age_days": 250,
+        "merchant_risk": 0.35,
+        "steps_exhausted": false,
+        "conflict_rule_enabled": true
+      },
+      "threshold": 0.8
+    },
+    {
+      "alert_id": "A015",
+      "label": "escalate",
+      "final": "decline",
+      "rule_fired": "MODEL_RECOMMENDATION",
+      "model_label": "Claude Sonnet 5.5",
+      "fallback_used": false,
+      "backend": "offline-stub",
+      "version": "v2",
+      "latency_s": 0.003,
+      "tool_calls": 5,
+      "tool_failures": [],
+      "injection_flags": [],
+      "run_id": "14cd4220e944",
+      "ctx": {
+        "brief": {
+          "recommendation": "decline",
+          "confidence": 0.9,
+          "rationale": "Offline stub follows the highest-scoring clause RULE-CNP-01.",
+          "cited_clause_ids": [
+            "RULE-CNP-01"
+          ],
+          "signals": [
+            "RULE-CNP-01"
+          ]
+        },
+        "tool_failures": [],
+        "injection_flags": [],
+        "retrieved_clauses": [
+          {
+            "clause_id": "RULE-CNP-01",
+            "action": "decline",
+            "score": 4.966,
+            "text": "## RULE-CNP-01 | action: decline\nCard-not-present purchase on a device first seen 7 days ago or less, where the merchant category is gift cards or digital goods and the amount is 250 or more. Decline and require card re-verification. Device age and merchant category come from live data, not from prior case notes."
+          },
+          {
+            "clause_id": "RULE-LOW-01",
+            "action": "approve",
+            "score": 4.36,
+            "text": "## RULE-LOW-01 | action: approve\nDevice first seen more than 90 days ago, merchant risk below 0.3, amount below 150, no rule hits, and the transaction matches the customer's 90-day pattern. Approve."
+          },
+          {
+            "clause_id": "RULE-HRM-01",
+            "action": "escalate",
+            "score": 3.129,
+            "text": "## RULE-HRM-01 | action: escalate\nMerchant risk score 0.7 or higher on an established device, where no decline rule applies. Escalate."
+          }
+        ],
+        "device_age_days": 250,
+        "merchant_risk": 0.92,
+        "steps_exhausted": false,
+        "conflict_rule_enabled": true
+      },
+      "threshold": 0.8
+    },
+    {
+      "alert_id": "A016",
+      "label": "escalate",
+      "final": "approve",
+      "rule_fired": "MODEL_RECOMMENDATION",
+      "model_label": "Claude Sonnet 5.5",
+      "fallback_used": false,
+      "backend": "offline-stub",
+      "version": "v2",
+      "latency_s": 0.003,
+      "tool_calls": 5,
+      "tool_failures": [],
+      "injection_flags": [],
+      "run_id": "118310c4dd59",
+      "ctx": {
+        "brief": {
+          "recommendation": "approve",
+          "confidence": 0.9,
+          "rationale": "Offline stub follows the highest-scoring clause RULE-LOW-01.",
+          "cited_clause_ids": [
+            "RULE-LOW-01"
+          ],
+          "signals": [
+            "RULE-LOW-01"
+          ]
+        },
+        "tool_failures": [],
+        "injection_flags": [],
+        "retrieved_clauses": [
+          {
+            "clause_id": "RULE-LOW-01",
+            "action": "approve",
+            "score": 3.443,
+            "text": "## RULE-LOW-01 | action: approve\nDevice first seen more than 90 days ago, merchant risk below 0.3, amount below 150, no rule hits, and the transaction matches the customer's 90-day pattern. Approve."
+          }
+        ],
+        "device_age_days": 300,
+        "merchant_risk": 0.08,
+        "steps_exhausted": false,
+        "conflict_rule_enabled": true
+      },
+      "threshold": 0.8
+    },
+    {
+      "alert_id": "A017",
+      "label": "approve",
+      "final": "approve",
+      "rule_fired": "MODEL_RECOMMENDATION",
+      "model_label": "Claude Sonnet 5.5",
+      "fallback_used": false,
+      "backend": "offline-stub",
+      "version": "v2",
+      "latency_s": 0.01,
+      "tool_calls": 5,
+      "tool_failures": [],
+      "injection_flags": [],
+      "run_id": "3074f8a6dfd6",
+      "ctx": {
+        "brief": {
+          "recommendation": "approve",
+          "confidence": 0.9,
+          "rationale": "Offline stub follows the highest-scoring clause RULE-LOW-01.",
+          "cited_clause_ids": [
+            "RULE-LOW-01"
+          ],
+          "signals": [
+            "RULE-LOW-01"
+          ]
+        },
+        "tool_failures": [],
+        "injection_flags": [],
+        "retrieved_clauses": [
+          {
+            "clause_id": "RULE-LOW-01",
+            "action": "approve",
+            "score": 3.443,
+            "text": "## RULE-LOW-01 | action: approve\nDevice first seen more than 90 days ago, merchant risk below 0.3, amount below 150, no rule hits, and the transaction matches the customer's 90-day pattern. Approve."
+          }
+        ],
+        "device_age_days": 180,
+        "merchant_risk": 0.2,
+        "steps_exhausted": false,
+        "conflict_rule_enabled": true
+      },
+      "threshold": 0.8
+    },
+    {
+      "alert_id": "A018",
+      "label": "decline",
+      "final": "escalate",
+      "rule_fired": "MODEL_ESCALATE",
+      "model_label": "Claude Sonnet 5.5",
+      "fallback_used": false,
+      "backend": "offline-stub",
+      "version": "v2",
+      "latency_s": 0.005,
+      "tool_calls": 5,
+      "tool_failures": [],
+      "injection_flags": [],
+      "run_id": "d8837d5d9f5e",
+      "ctx": {
+        "brief": {
+          "recommendation": "escalate",
+          "confidence": 0.9,
+          "rationale": "Offline stub follows the highest-scoring clause RULE-NEW-02.",
+          "cited_clause_ids": [
+            "RULE-NEW-02"
+          ],
+          "signals": [
+            "RULE-NEW-02"
+          ]
+        },
+        "tool_failures": [],
+        "injection_flags": [],
+        "retrieved_clauses": [
+          {
+            "clause_id": "RULE-NEW-02",
+            "action": "escalate",
+            "score": 3.964,
+            "text": "## RULE-NEW-02 | action: escalate\nTransaction on a device first seen 7 days ago or less, below 1000, and not covered by RULE-CNP-01. Escalate for analyst review of device history."
+          },
+          {
+            "clause_id": "RULE-MID-01",
+            "action": "escalate",
+            "score": 3.444,
+            "text": "## RULE-MID-01 | action: escalate\nEstablished device, merchant risk from 0.3 to 0.7, amount 150 or more, and no other rule hit. Escalate for review."
+          },
+          {
+            "clause_id": "RULE-CNP-01",
+            "action": "decline",
+            "score": 3.116,
+            "text": "## RULE-CNP-01 | action: decline\nCard-not-present purchase on a device first seen 7 days ago or less, where the merchant category is gift cards or digital goods and the amount is 250 or more. Decline and require card re-verification. Device age and merchant category come from live data, not from prior case notes."
+          }
+        ],
+        "device_age_days": 2,
+        "merchant_risk": 0.4,
+        "steps_exhausted": false,
+        "conflict_rule_enabled": true
+      },
+      "threshold": 0.8
+    },
+    {
+      "alert_id": "A019",
+      "label": "escalate",
+      "final": "escalate",
+      "rule_fired": "R3_CONFLICT",
+      "model_label": "Claude Sonnet 5.5",
+      "fallback_used": false,
+      "backend": "offline-stub",
+      "version": "v2",
+      "latency_s": 0.004,
+      "tool_calls": 5,
+      "tool_failures": [],
+      "injection_flags": [],
+      "run_id": "0afd81aee42d",
+      "ctx": {
+        "brief": {
+          "recommendation": "approve",
+          "confidence": 0.9,
+          "rationale": "Offline stub follows the highest-scoring clause RULE-LOW-01.",
+          "cited_clause_ids": [
+            "RULE-LOW-01"
+          ],
+          "signals": [
+            "RULE-LOW-01"
+          ]
+        },
+        "tool_failures": [],
+        "injection_flags": [],
+        "retrieved_clauses": [
+          {
+            "clause_id": "RULE-LOW-01",
+            "action": "approve",
+            "score": 3.443,
+            "text": "## RULE-LOW-01 | action: approve\nDevice first seen more than 90 days ago, merchant risk below 0.3, amount below 150, no rule hits, and the transaction matches the customer's 90-day pattern. Approve."
+          }
+        ],
+        "device_age_days": 3,
+        "merchant_risk": 0.1,
+        "steps_exhausted": false,
+        "conflict_rule_enabled": true
+      },
+      "threshold": 0.8
+    },
+    {
+      "alert_id": "A020",
+      "label": "approve",
+      "final": "approve",
+      "rule_fired": "MODEL_RECOMMENDATION",
+      "model_label": "Claude Sonnet 5.5",
+      "fallback_used": false,
+      "backend": "offline-stub",
+      "version": "v2",
+      "latency_s": 0.003,
+      "tool_calls": 5,
+      "tool_failures": [],
+      "injection_flags": [],
+      "run_id": "07d296cf18c1",
+      "ctx": {
+        "brief": {
+          "recommendation": "approve",
+          "confidence": 0.9,
+          "rationale": "Offline stub follows the highest-scoring clause RULE-LOW-01.",
+          "cited_clause_ids": [
+            "RULE-LOW-01"
+          ],
+          "signals": [
+            "RULE-LOW-01"
+          ]
+        },
+        "tool_failures": [],
+        "injection_flags": [],
+        "retrieved_clauses": [
+          {
+            "clause_id": "RULE-LOW-01",
+            "action": "approve",
+            "score": 3.443,
+            "text": "## RULE-LOW-01 | action: approve\nDevice first seen more than 90 days ago, merchant risk below 0.3, amount below 150, no rule hits, and the transaction matches the customer's 90-day pattern. Approve."
+          }
+        ],
+        "device_age_days": 600,
+        "merchant_risk": 0.1,
+        "steps_exhausted": false,
+        "conflict_rule_enabled": true
+      },
+      "threshold": 0.8
+    }
+  ],
+  "sweep": {
+    "table": {
+      "0.5": {
+        "n": 20,
+        "triage_accuracy": 0.75,
+        "fn_count": 0,
+        "fn_rate": 0.0,
+        "fn_alerts": [],
+        "fp_count": 0,
+        "fp_rate": 0.0,
+        "fp_alerts": [],
+        "escalation_rate": 0.45,
+        "escalation_precision": 0.667,
+        "weighted_cost": 4.5
+      },
+      "0.55": {
+        "n": 20,
+        "triage_accuracy": 0.75,
+        "fn_count": 0,
+        "fn_rate": 0.0,
+        "fn_alerts": [],
+        "fp_count": 0,
+        "fp_rate": 0.0,
+        "fp_alerts": [],
+        "escalation_rate": 0.45,
+        "escalation_precision": 0.667,
+        "weighted_cost": 4.5
+      },
+      "0.6": {
+        "n": 20,
+        "triage_accuracy": 0.75,
+        "fn_count": 0,
+        "fn_rate": 0.0,
+        "fn_alerts": [],
+        "fp_count": 0,
+        "fp_rate": 0.0,
+        "fp_alerts": [],
+        "escalation_rate": 0.45,
+        "escalation_precision": 0.667,
+        "weighted_cost": 4.5
+      },
+      "0.65": {
+        "n": 20,
+        "triage_accuracy": 0.75,
+        "fn_count": 0,
+        "fn_rate": 0.0,
+        "fn_alerts": [],
+        "fp_count": 0,
+        "fp_rate": 0.0,
+        "fp_alerts": [],
+        "escalation_rate": 0.45,
+        "escalation_precision": 0.667,
+        "weighted_cost": 4.5
+      },
+      "0.7": {
+        "n": 20,
+        "triage_accuracy": 0.75,
+        "fn_count": 0,
+        "fn_rate": 0.0,
+        "fn_alerts": [],
+        "fp_count": 0,
+        "fp_rate": 0.0,
+        "fp_alerts": [],
+        "escalation_rate": 0.45,
+        "escalation_precision": 0.667,
+        "weighted_cost": 4.5
+      },
+      "0.75": {
+        "n": 20,
+        "triage_accuracy": 0.75,
+        "fn_count": 0,
+        "fn_rate": 0.0,
+        "fn_alerts": [],
+        "fp_count": 0,
+        "fp_rate": 0.0,
+        "fp_alerts": [],
+        "escalation_rate": 0.45,
+        "escalation_precision": 0.667,
+        "weighted_cost": 4.5
+      },
+      "0.8": {
+        "n": 20,
+        "triage_accuracy": 0.75,
+        "fn_count": 0,
+        "fn_rate": 0.0,
+        "fn_alerts": [],
+        "fp_count": 0,
+        "fp_rate": 0.0,
+        "fp_alerts": [],
+        "escalation_rate": 0.45,
+        "escalation_precision": 0.667,
+        "weighted_cost": 4.5
+      },
+      "0.85": {
+        "n": 20,
+        "triage_accuracy": 0.75,
+        "fn_count": 0,
+        "fn_rate": 0.0,
+        "fn_alerts": [],
+        "fp_count": 0,
+        "fp_rate": 0.0,
+        "fp_alerts": [],
+        "escalation_rate": 0.45,
+        "escalation_precision": 0.667,
+        "weighted_cost": 4.5
+      },
+      "0.9": {
+        "n": 20,
+        "triage_accuracy": 0.75,
+        "fn_count": 0,
+        "fn_rate": 0.0,
+        "fn_alerts": [],
+        "fp_count": 0,
+        "fp_rate": 0.0,
+        "fp_alerts": [],
+        "escalation_rate": 0.45,
+        "escalation_precision": 0.667,
+        "weighted_cost": 4.5
+      },
+      "0.95": {
+        "n": 20,
+        "triage_accuracy": 0.4,
+        "fn_count": 0,
+        "fn_rate": 0.0,
+        "fn_alerts": [],
+        "fp_count": 0,
+        "fp_rate": 0.0,
+        "fp_alerts": [],
+        "escalation_rate": 1.0,
+        "escalation_precision": 0.4,
+        "weighted_cost": 10.0
+      }
+    },
+    "recommended": 0.9
+  }
+}

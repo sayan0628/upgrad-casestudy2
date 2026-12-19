@@ -1,0 +1,10 @@
+# Runtime
+streamlit>=1.37
+openai>=1.40          # OpenRouter is OpenAI-compatible; used with base_url=https://openrouter.ai/api/v1
+python-dotenv>=1.0    # loads OPENROUTER_API_KEY from .env
+pydantic>=2.7         # typed tool inputs/outputs and the structured investigation brief
+rank-bm25>=0.2.2      # keyword retrieval baseline for policy clauses and prior case notes
+pandas>=2.2           # synthetic data loading and evaluation tables
+
+# Evaluation / tests
+pytest>=8.0
